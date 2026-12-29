@@ -22,7 +22,7 @@ const ibmPlexMono = IBM_Plex_Mono({
 // Metadata for the application, including the default title and description.
 export const metadata: Metadata = {
   title: {
-    default: "Hiero QA29 test site",
+    default: "Hiero",
     template: "Hiero | %s",
   },
   description:
