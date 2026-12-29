@@ -4,6 +4,7 @@ import "./globals.css";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import PlausibleAnalytics from "@/components/PlausibleAnalytics";
+import { VunoraSiteCode } from "./vunora-site-code";
 
 const spaceGrotesk = Space_Grotesk({
   variable: "--font-space-grotesk",
@@ -42,6 +43,7 @@ export default function RootLayout({
     <html lang="en">
       <body
         className={`${spaceGrotesk.className} ${spaceGrotesk.variable} ${ibmPlexMono.variable}`}>
+        <VunoraSiteCode slot="head" />
         <header className="relative h-22.5">
           <Header />
         </header>
@@ -50,6 +52,7 @@ export default function RootLayout({
           <Footer />
         </footer>
         <PlausibleAnalytics />
+        <VunoraSiteCode slot="body-end" />
       </body>
     </html>
   );

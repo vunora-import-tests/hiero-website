@@ -2,6 +2,7 @@ import Image from "next/image";
 
 import repoStats from "@/data/repository_stats.json";
 import GossipField from "@/components/GossipField";
+import { fetchPage, readFields } from "../../lib/vunora";
 
 interface RepoItem {
   name: string;
@@ -24,7 +25,9 @@ type RepoStats = Partial<Record<string, { stars: number }>>;
 
 const VISIBLE_COUNT = 9;
 
-export default function ReposGrid({ data }: ReposGridProps) {
+export default async function ReposGrid({ data }: ReposGridProps) {
+  const { data: cmsPage } = await fetchPage("home");
+  const f = readFields(cmsPage);
   const statsMap = new Map(
     Object.entries(repoStats as RepoStats)
       .filter((entry): entry is [string, { stars: number }] => entry[1] != null)
@@ -67,9 +70,9 @@ export default function ReposGrid({ data }: ReposGridProps) {
             <p className="repositories-copy">{data.text}</p>
 
             <ul role="list" className="repositories-features">
-              <li>Open source</li>
-              <li>GitHub hosted</li>
-              <li>Community maintained</li>
+              <li>{f.index_item_1 ?? 'Open source'}</li>
+              <li>{f.index_item_2 ?? 'GitHub hosted'}</li>
+              <li>{f.index_item_3 ?? 'Community maintained'}</li>
             </ul>
           </div>
         </header>
@@ -83,14 +86,14 @@ export default function ReposGrid({ data }: ReposGridProps) {
         </ul>
 
         <div className="repositories-footer">
-          <p>Explore the complete Hiero codebase on GitHub.</p>
+          <p>{f.index_para_1_2 ?? 'Explore the complete Hiero codebase on GitHub.'}</p>
           <a
-            href="https://github.com/orgs/hiero-ledger/repositories"
+            href={f.index_link_href_1 ?? 'https://github.com/orgs/hiero-ledger/repositories'}
             target="_blank"
             rel="noreferrer noopener"
-            aria-label="View all repositories on GitHub (opens in new tab)"
+            aria-label={f.index_link_aria_label_1 ?? 'View all repositories on GitHub (opens in new tab)'}
             className="repositories-all-link">
-            <span>View all repositories</span>
+            <span>{f.index_text_1_5 ?? 'View all repositories'}</span>
             <span aria-hidden="true">↗</span>
           </a>
         </div>

@@ -9,13 +9,16 @@ import {
   type BlogIndexMeta,
   type PostMeta,
 } from "../../lib/posts";
+import { fetchPage, readFields, VunoraSections, type VunoraSectionMap } from "../../lib/vunora";
 
 export const metadata: Metadata = {
   title: "Blog",
   description: "Stay up to date with our latest news and announcements.",
 };
 
-export default function BlogPage() {
+export default async function BlogPage() {
+  const { data: cmsPage } = await fetchPage("blog");
+  const f = readFields(cmsPage);
   const posts: PostMeta[] = getAllPosts();
   const blogMeta: BlogIndexMeta = getBlogIndexMeta();
 
@@ -23,15 +26,16 @@ export default function BlogPage() {
      the archive is everything behind it. */
   const [lead, ...archive] = posts;
 
-  return (
-    <>
+  const sections: VunoraSectionMap = {
+    section: (f) => (
+      /* vunora-anchor: fragment[0]/section[0] */
       <section className="blog-index" aria-labelledby="blog-index-heading">
         <GossipField placement="blog" />
 
         <div className="container blog-index-inner">
           <header className="blog-index-header">
             <div>
-              <p className="blog-index-eyebrow">Project news</p>
+              <p className="blog-index-eyebrow">{f.para_1 ?? 'Project news'}</p>
               <h1 id="blog-index-heading" className="blog-index-heading">
                 {blogMeta.title}
               </h1>
@@ -41,6 +45,11 @@ export default function BlogPage() {
           </header>
         </div>
       </section>
+    ),
+  }
+  return (
+    <>
+      <VunoraSections page={cmsPage} fields={f} sections={sections} fallback={['section']} />
 
       {lead && <BlogLead post={lead} />}
 

@@ -5,8 +5,11 @@ import Image from "next/image";
 import Link from "next/link";
 import Container from "@/components/Container";
 import Menu from "@/components/Menu";
+import { fetchSharedBlock, useSharedFields } from "../../lib/vunora";
 
 export default function Header() {
+  const sb = fetchSharedBlock("8993fb11e2b8c534");
+  const f = useSharedFields(sb.data);
   const [isVisible, setIsVisible] = useState(true);
   const [isScrolled, setIsScrolled] = useState(false);
   const previousScrollY = useRef(0);
@@ -52,13 +55,13 @@ export default function Header() {
         <div className="site-header-row">
           <Link
             href="/"
-            aria-label="Go to homepage"
+            aria-label={f.link_aria_label_1 ?? 'Go to homepage'}
             className="site-header-brand">
             {/* Intrinsic dimensions match the footer's copy of the same
                 artwork; see `.site-header-logo` for why it is sized by height. */}
             <Image
               src="/images/Hiero-Logo-wText.svg"
-              alt="Hiero logo"
+              alt={f.image_alt_1 ?? 'Hiero logo'}
               width={207}
               height={60}
               className="site-header-logo"

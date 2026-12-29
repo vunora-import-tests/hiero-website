@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { useState, useEffect } from "react";
+import { fetchPageClient, useFields, readVunoraVisitorId } from "../../lib/vunora";
 
 interface Contributor {
   userName: string;
@@ -9,6 +10,8 @@ interface Contributor {
 }
 
 export default function ContributorsGrid({ endpoint }: { endpoint: string }) {
+  const { data: cmsPage } = fetchPageClient("heroes", { visitorId: readVunoraVisitorId() });
+  const f = useFields(cmsPage);
   const [contributors, setContributors] = useState<Contributor[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(false);
@@ -27,11 +30,11 @@ export default function ContributorsGrid({ endpoint }: { endpoint: string }) {
   }, [endpoint]);
 
   if (loading)
-    return <div className="text-center text-xl text-gray-700">LOADING...</div>;
+    return <div className="text-center text-xl text-gray-700">{f.index_text_1 ?? 'LOADING...'}</div>;
   if (error)
     return (
       <div className="text-center text-xl text-gray-700">
-        Failed to load data. Please try again later.
+        {f.index_text_2 ?? 'Failed to load data. Please try again later.'}
       </div>
     );
 

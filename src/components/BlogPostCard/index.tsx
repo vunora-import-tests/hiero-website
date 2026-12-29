@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { formatPostDateShort } from "@/lib/dates";
 import type { PostMeta } from "@/lib/posts";
+import { fetchPageClient, useFields, readVunoraVisitorId } from "../../lib/vunora";
 
 /**
  * One post as a card: featured image, date, title, abstract, action.
@@ -18,6 +19,8 @@ import type { PostMeta } from "@/lib/posts";
  * rest stays where it belongs — as context around the link.
  */
 export default function BlogPostCard({ post }: { post: PostMeta }) {
+  const { data: cmsPage } = fetchPageClient("blog", { visitorId: readVunoraVisitorId() });
+  const f = useFields(cmsPage);
   return (
     <Link
       href={`/blog/${post.slug}`}
@@ -48,7 +51,7 @@ export default function BlogPostCard({ post }: { post: PostMeta }) {
         )}
 
         <span className="blog-card-action" aria-hidden="true">
-          <span>Read the post</span>
+          <span>{f.index_text_1_2 ?? 'Read the post'}</span>
           <span className="blog-card-action-glyph">→</span>
         </span>
       </span>

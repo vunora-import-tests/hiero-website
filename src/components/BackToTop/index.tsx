@@ -1,10 +1,13 @@
 "use client";
+import { fetchSharedBlock, useSharedFields } from '../../lib/vunora';
 
 export default function BackToTop() {
+  const sb = fetchSharedBlock('59463ed5a60cc226');
+  const f = useSharedFields(sb.data);
   return (
     <button
       type="button"
-      aria-label="Back to top"
+      aria-label={f.button_aria_label_1 ?? 'Back to top'}
       onClick={() => {
         const prefersReducedMotion =
           typeof window.matchMedia === "function" &&

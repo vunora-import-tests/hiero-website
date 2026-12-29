@@ -4,6 +4,7 @@ import { useState } from "react";
 
 import RichText from "@/components/RichText";
 import GossipField from "@/components/GossipField";
+import { fetchPageClient, useFields, readVunoraVisitorId } from "../../lib/vunora";
 
 interface MeetCall {
   name: string;
@@ -28,6 +29,8 @@ interface MeetSectionProps {
 export const VISIBLE_COUNT = 9;
 
 export default function MeetSection({ data }: MeetSectionProps) {
+  const { data: cmsPage } = fetchPageClient("home", { visitorId: readVunoraVisitorId() });
+  const f = useFields(cmsPage);
   const [expanded, setExpanded] = useState(false);
   const hasMore = data.calls.length > VISIBLE_COUNT;
   const visibleCalls =
@@ -61,22 +64,22 @@ export default function MeetSection({ data }: MeetSectionProps) {
                   both visible spans hidden — the number reached assistive
                   technology not at all. */}
               <span className="sr-only">
-                {data.calls.length} community calls open to take part in
+                {data.calls.length} {f.index_text_1_3 ?? 'community calls open to take part in'}
               </span>
               <span className="community-calls-count-value" aria-hidden="true">
                 {String(data.calls.length).padStart(2, "0")}
               </span>
               <span className="community-calls-count-label" aria-hidden="true">
-                open spaces
+                {f.index_text_2_3 ?? 'open spaces'}
                 <br />
-                to take part
+                {f.index_text_3_3 ?? 'to take part'}
               </span>
             </p>
           </div>
         </header>
 
         <div className="community-calls-board-heading" aria-hidden="true">
-          <span>Recurring community spaces</span>
+          <span>{f.index_text_4_2 ?? 'Recurring community spaces'}</span>
           <span>
             {expanded || !hasMore
               ? `Showing all ${data.calls.length}`
@@ -108,8 +111,8 @@ export default function MeetSection({ data }: MeetSectionProps) {
                 <p className="community-call-description">{call.description}</p>
 
                 <span className="community-call-action" aria-hidden="true">
-                  <span>Register</span>
-                  <span className="community-call-action-glyph">↗</span>
+                  <span>{f.index_text_5 ?? 'Register'}</span>
+                  <span className="community-call-action-glyph">{f.index_text_6 ?? '↗'}</span>
                 </span>
               </a>
             </li>
@@ -126,7 +129,7 @@ export default function MeetSection({ data }: MeetSectionProps) {
               className="community-calls-toggle">
               <span>
                 {expanded
-                  ? "Show fewer community calls"
+                  ? (f.index_text_7 ?? 'Show fewer community calls')
                   : `View all ${data.calls.length} community calls`}
               </span>
               <span aria-hidden="true">{expanded ? "↑" : "↓"}</span>

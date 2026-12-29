@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { formatPostDate } from "@/lib/dates";
 import type { PostMeta } from "@/lib/posts";
+import { fetchPage, readFields } from "../../lib/vunora";
 
 /**
  * The newest post, given the whole width.
@@ -13,7 +14,9 @@ import type { PostMeta } from "@/lib/posts";
  * only one on the page without a gossip field behind it — the photograph is
  * the thing to look at there.
  */
-export default function BlogLead({ post }: { post: PostMeta }) {
+export default async function BlogLead({ post }: { post: PostMeta }) {
+  const { data: cmsPage } = await fetchPage("blog");
+  const f = readFields(cmsPage);
   const byline = post.authors
     .map(author => author.name)
     .filter(Boolean)
@@ -39,7 +42,7 @@ export default function BlogLead({ post }: { post: PostMeta }) {
           </span>
 
           <span className="blog-lead-body">
-            <span className="blog-lead-eyebrow">Latest post</span>
+            <span className="blog-lead-eyebrow">{f.index_text_1 ?? 'Latest post'}</span>
 
             <h2 id="blog-lead-title" className="blog-lead-title">
               {post.title}
@@ -57,7 +60,7 @@ export default function BlogLead({ post }: { post: PostMeta }) {
             </span>
 
             <span className="blog-lead-action">
-              <span>Read the post</span>
+              <span>{f.index_text_2 ?? 'Read the post'}</span>
               <span className="blog-lead-action-glyph" aria-hidden="true">
                 →
               </span>
