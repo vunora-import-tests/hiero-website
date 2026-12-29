@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useEffect } from "react";
+import { fetchPageClient, useFields, readVunoraVisitorId } from "../../lib/vunora";
 
 interface Issue {
   title: string;
@@ -14,6 +15,8 @@ interface Issue {
 }
 
 export default function IssueList({ endpoint }: { endpoint: string }) {
+  const { data: cmsPage } = fetchPageClient("hacktoberfest", { visitorId: readVunoraVisitorId() });
+  const f = useFields(cmsPage);
   const [issues, setIssues] = useState<Issue[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(false);
@@ -46,25 +49,25 @@ export default function IssueList({ endpoint }: { endpoint: string }) {
   );
 
   if (loading)
-    return <div className="text-center text-xl text-gray-700">LOADING...</div>;
+    return <div className="text-center text-xl text-gray-700">{f.index_text_1 ?? 'LOADING...'}</div>;
   if (error)
     return (
       <div className="text-center text-xl text-gray-700">
-        Failed to load data. Please try again later.
+        {f.index_text_2 ?? 'Failed to load data. Please try again later.'}
       </div>
     );
 
   return (
     <div className="flex flex-col">
       <label htmlFor="language-filter" className="block prose lg:prose-xl">
-        Filter issues by Language
+        {f.index_text_3 ?? 'Filter issues by Language'}
       </label>
       <select
         id="language-filter"
         value={language}
         onChange={e => setLanguage(e.target.value)}
         className="mt-2 block w-full rounded-md border-0 py-1.5 pl-3 pr-10 text-gray-900 ring-1 ring-inset ring-gray-300 focus:ring-2 focus:ring-indigo-600 sm:text-sm sm:leading-6">
-        <option value="">All Languages</option>
+        <option value="">{f.index_text_4 ?? 'All Languages'}</option>
         {languages.map(lang => (
           <option key={lang} value={lang}>
             {lang}

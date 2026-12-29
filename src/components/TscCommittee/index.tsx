@@ -5,6 +5,7 @@ import Image from "next/image";
 
 import GossipField from "@/components/GossipField";
 import { getFocusableElements, trapFocusInModal } from "@/lib/focus-trap";
+import { fetchPageClient, useFields, readVunoraVisitorId } from "../../lib/vunora";
 
 export interface TscMember {
   firstName: string;
@@ -27,6 +28,8 @@ interface TscCommitteeProps {
  * than being split across two files for the sake of a heading.
  */
 export default function TscCommittee({ members }: TscCommitteeProps) {
+  const { data: cmsPage } = fetchPageClient("tsc", { visitorId: readVunoraVisitorId() });
+  const f = useFields(cmsPage);
   const [selectedMember, setSelectedMember] = useState<TscMember | null>(null);
   const modalRef = useRef<HTMLDivElement | null>(null);
   const closeButtonRef = useRef<HTMLButtonElement | null>(null);
@@ -88,17 +91,15 @@ export default function TscCommittee({ members }: TscCommitteeProps) {
         <div className="container tsc-committee-inner">
           <header className="tsc-committee-header">
             <div>
-              <p className="tsc-committee-eyebrow">The committee</p>
+              <p className="tsc-committee-eyebrow">{f.index_para_1 ?? 'The committee'}</p>
               <h2 id="tsc-committee-heading" className="tsc-committee-heading">
-                Who sits on the TSC
+                {f.index_heading_1 ?? 'Who sits on the TSC'}
               </h2>
             </div>
 
             <div className="tsc-committee-intro">
               <p className="tsc-committee-copy">
-                The committee is composed of contributors from across the Hiero
-                ecosystem. Member bios reflect their current roles and ongoing
-                work in open-source governance and technical delivery.
+                {f.index_para_2 ?? 'The committee is composed of contributors from across the Hiero ecosystem. Member bios reflect their current roles and ongoing work in open-source governance and technical delivery.'}
               </p>
 
               <p className="tsc-committee-count">
@@ -107,23 +108,23 @@ export default function TscCommittee({ members }: TscCommitteeProps) {
                     author-provided name, so both visible spans are hidden and
                     the number is said once, in words. */}
                 <span className="sr-only">
-                  {sorted.length} members currently seated on the committee
+                  {sorted.length} {f.index_text_2 ?? 'members currently seated on the committee'}
                 </span>
                 <span className="tsc-committee-count-value" aria-hidden="true">
                   {String(sorted.length).padStart(2, "0")}
                 </span>
                 <span className="tsc-committee-count-label" aria-hidden="true">
-                  members
+                  {f.index_text_1 ?? 'members'}
                   <br />
-                  currently seated
+                  {f.index_text_3 ?? 'currently seated'}
                 </span>
               </p>
             </div>
           </header>
 
           <div className="tsc-committee-board-heading" aria-hidden="true">
-            <span>Current members</span>
-            <span>Listed by surname</span>
+            <span>{f.index_text_4 ?? 'Current members'}</span>
+            <span>{f.index_text_5 ?? 'Listed by surname'}</span>
           </div>
 
           <ul role="list" className="tsc-committee-grid">
@@ -176,7 +177,7 @@ export default function TscCommittee({ members }: TscCommitteeProps) {
                       <p className="tsc-member-bio">
                         {hasBio
                           ? getBioPreview(member.bio ?? "")
-                          : "Biography not available."}
+                          : (f.index_para_3 ?? 'Biography not available.')}
                       </p>
 
                       {hasBio ? (
@@ -189,7 +190,7 @@ export default function TscCommittee({ members }: TscCommitteeProps) {
                           }}
                           className="tsc-member-action"
                           aria-label={`Read full profile for ${fullName}`}>
-                          <span>Read full profile</span>
+                          <span>{f.index_text_6 ?? 'Read full profile'}</span>
                           <span
                             className="tsc-member-action-glyph"
                             aria-hidden="true">
@@ -232,7 +233,7 @@ export default function TscCommittee({ members }: TscCommitteeProps) {
                 setSelectedMember(null);
               }}
               className="tsc-profile-close"
-              aria-label="Close profile dialog">
+              aria-label={f.index_button_aria_label_1 ?? 'Close profile dialog'}>
               <span aria-hidden="true">×</span>
             </button>
 
@@ -255,7 +256,7 @@ export default function TscCommittee({ members }: TscCommitteeProps) {
               </div>
 
               <div className="tsc-profile-text">
-                <p className="tsc-profile-eyebrow">Committee member</p>
+                <p className="tsc-profile-eyebrow">{f.index_para_4 ?? 'Committee member'}</p>
 
                 <h3 id="tsc-profile-name" className="tsc-profile-name">
                   {selectedMember.firstName} {selectedMember.lastName}

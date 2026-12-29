@@ -3,6 +3,7 @@ import Image from "next/image";
 
 import type { CommunityEvent } from "@/lib/events";
 import { getFocusableElements, trapFocusInModal } from "@/lib/focus-trap";
+import { fetchPageClient, useFields, readVunoraVisitorId } from "../../lib/vunora";
 
 interface PhotoViewerProps {
   event: CommunityEvent;
@@ -35,6 +36,8 @@ export default function PhotoViewer({
   startIndex,
   onClose,
 }: PhotoViewerProps) {
+  const { data: cmsPage } = fetchPageClient("home", { visitorId: readVunoraVisitorId() });
+  const f = useFields(cmsPage);
   const [index, setIndex] = useState(startIndex);
   const viewerRef = useRef<HTMLDivElement | null>(null);
   const closeButtonRef = useRef<HTMLButtonElement | null>(null);
@@ -104,7 +107,7 @@ export default function PhotoViewer({
             type="button"
             onClick={onClose}
             className="events-viewer-close"
-            aria-label="Close photo viewer">
+            aria-label={f.photo_viewer_button_aria_label_1 ?? 'Close photo viewer'}>
             <span aria-hidden="true">×</span>
           </button>
         </header>
@@ -125,24 +128,24 @@ export default function PhotoViewer({
             <button
               type="button"
               onClick={showPrevious}
-              aria-label="Previous photo"
+              aria-label={f.photo_viewer_button_aria_label_2 ?? 'Previous photo'}
               className="events-viewer-control">
               <span aria-hidden="true">←</span>
-              <span>Previous</span>
+              <span>{f.photo_viewer_text_1 ?? 'Previous'}</span>
             </button>
 
             {/* The counter above is the sighted read-out; this is what a
                 keyboard user hears after Previous or Next. */}
             <p className="sr-only" role="status" aria-live="polite">
-              Photo {index + 1} of {count}
+              {f.photo_viewer_para_1 ?? 'Photo'} {index + 1} {f.photo_viewer_para_2 ?? 'of'} {count}
             </p>
 
             <button
               type="button"
               onClick={showNext}
-              aria-label="Next photo"
+              aria-label={f.photo_viewer_button_aria_label_3 ?? 'Next photo'}
               className="events-viewer-control">
-              <span>Next</span>
+              <span>{f.photo_viewer_text_2 ?? 'Next'}</span>
               <span aria-hidden="true">→</span>
             </button>
           </div>

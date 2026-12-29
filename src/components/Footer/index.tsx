@@ -12,6 +12,7 @@ import {
   type AffiliationName,
   type MenuItem,
 } from "@/data/navigation";
+import { fetchSharedBlockServer, useSharedFields } from "../../lib/vunora";
 
 /**
  * Rendered heights, keyed by affiliation. These two lockups have very
@@ -94,7 +95,9 @@ function LabelAccent({ className }: { className: string }) {
   );
 }
 
-export default function Footer() {
+export default async function Footer() {
+  const sb = await fetchSharedBlockServer("ef885ca3460a0b12");
+  const f = useSharedFields(sb.data);
   return (
     <div className="relative overflow-hidden bg-charcoal">
       <div className="relative overflow-hidden text-sand">
@@ -116,20 +119,18 @@ export default function Footer() {
             <div className="flex max-w-sm flex-col items-start lg:pr-10">
               <Link
                 href="/"
-                aria-label="Hiero home"
+                aria-label={f.link_aria_label_1 ?? 'Hiero home'}
                 className="inline-flex rounded-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-red-light focus-visible:ring-offset-4 focus-visible:ring-offset-charcoal">
                 <Image
                   src="/images/Hiero-Logo-wText-white.svg"
-                  alt="Hiero"
+                  alt={f.image_alt_1 ?? 'Hiero'}
                   width={207}
                   height={60}
                   className="h-10 w-auto sm:h-11"
                 />
               </Link>
               <p className="mt-6 text-sm leading-6 text-sand/70">
-                An open-source, vendor-neutral distributed ledger technology,
-                built in the open as a Linux Foundation Decentralized Trust
-                project.
+                {f.para_1 ?? 'An open-source, vendor-neutral distributed ledger technology, built in the open as a Linux Foundation Decentralized Trust project.'}
               </p>
               <ul className="mt-7 flex items-center gap-2.5">
                 {socialLinks.map(social => (
@@ -157,7 +158,7 @@ export default function Footer() {
             </div>
 
             <nav
-              aria-label="Footer"
+              aria-label={f.nav_aria_label_1 ?? 'Footer'}
               className="grid gap-x-8 gap-y-10 sm:grid-cols-3">
               {footerNavGroups.map(group => (
                 <div key={group.title}>
@@ -192,7 +193,7 @@ export default function Footer() {
                   id="footer-affiliations"
                   className={`text-charcoal/70 ${sectionLabelClasses}`}>
                   <LabelAccent className="bg-red" />
-                  Hosted by
+                  {f.heading_1 ?? 'Hosted by'}
                 </h2>
                 <ul
                   aria-labelledby="footer-affiliations"
@@ -218,16 +219,16 @@ export default function Footer() {
                 </ul>
               </div>
               <div className="border-charcoal/15 text-sm leading-6 text-charcoal/70 sm:border-l sm:pl-10">
-                <p>Copyright © Hiero a Series of LF Projects, LLC</p>
+                <p>{f.para_2 ?? 'Copyright © Hiero a Series of LF Projects, LLC'}</p>
                 <p>
-                  For web site terms, trademarks and project policies, see{" "}
+                  {f.para_3 ?? 'For web site terms, trademarks and project policies, see'}{" "}
                   <a
-                    href="https://lfprojects.org"
+                    href={f.link_href_1 ?? 'https://lfprojects.org'}
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label={withNewTabHint("LF Projects")}
                     className="font-medium text-red underline decoration-red/35 underline-offset-2 transition-colors duration-200 ease-out hover:text-red-dark hover:decoration-red-dark">
-                    LF Projects
+                    {f.link_label_1 ?? 'LF Projects'}
                   </a>
                   .
                 </p>

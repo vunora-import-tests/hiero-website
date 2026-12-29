@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import Image from "next/image";
 import RichText from "@/components/RichText";
 import GossipField from "@/components/GossipField";
+import { fetchPageClient, useFields, readVunoraVisitorId } from "../../lib/vunora";
 
 interface QuoteItem {
   quote: string;
@@ -25,6 +26,8 @@ interface QuotesCarouselProps {
 export const AUTO_ADVANCE_MS = 10_000;
 
 export default function QuotesCarousel({ data }: QuotesCarouselProps) {
+  const { data: cmsPage } = fetchPageClient("home", { visitorId: readVunoraVisitorId() });
+  const f = useFields(cmsPage);
   const [activeIndex, setActiveIndex] = useState(0);
   const [direction, setDirection] = useState<"next" | "previous">("next");
   const [autoPlayEnabled, setAutoPlayEnabled] = useState(true);
@@ -80,7 +83,7 @@ export default function QuotesCarousel({ data }: QuotesCarouselProps) {
           className="quotes-carousel-stage"
           role="region"
           aria-roledescription="carousel"
-          aria-label="Community testimonials"
+          aria-label={f.index_div_aria_label_1 ?? 'Community testimonials'}
           onMouseEnter={() => setInteractionPaused(true)}
           onMouseLeave={() => setInteractionPaused(false)}
           onFocusCapture={() => setInteractionPaused(true)}
@@ -102,7 +105,7 @@ export default function QuotesCarousel({ data }: QuotesCarouselProps) {
               aria-roledescription="slide">
               <div className="quotes-carousel-logo-wrap">
                 <span className="quotes-carousel-logo-label">
-                  Ecosystem voice
+                  {f.index_text_3_4 ?? 'Ecosystem voice'}
                 </span>
                 <Image
                   src={activeQuote.logo}
@@ -138,7 +141,7 @@ export default function QuotesCarousel({ data }: QuotesCarouselProps) {
           {data.quotes.length > 1 ? (
             <div className="quotes-carousel-controls">
               <div className="quotes-carousel-status">
-                <p>Community perspectives</p>
+                <p>{f.index_para_2 ?? 'Community perspectives'}</p>
                 {/*
                   The dots are the sighted read-out of the position. A div with
                   an `aria-label` is not announced, so the same information goes
@@ -146,7 +149,7 @@ export default function QuotesCarousel({ data }: QuotesCarouselProps) {
                   hears after Previous/Next.
                 */}
                 <p className="sr-only" role="status" aria-live="polite">
-                  Quote {activeIndex + 1} of {data.quotes.length}
+                  {f.index_para_1 ?? 'Quote'} {activeIndex + 1} {f.index_para_3 ?? 'of'} {data.quotes.length}
                 </p>
                 <div className="quotes-carousel-progress" aria-hidden="true">
                   {data.quotes.map((quote, index) => (
@@ -170,22 +173,22 @@ export default function QuotesCarousel({ data }: QuotesCarouselProps) {
                   aria-pressed={!autoPlayEnabled}
                   className="quotes-carousel-control quotes-carousel-control--autoplay">
                   <span aria-hidden="true">{autoPlayEnabled ? "Ⅱ" : "▶"}</span>
-                  <span>{autoPlayEnabled ? "Pause" : "Play"}</span>
+                  <span>{autoPlayEnabled ? (f.index_text_2_4 ?? 'Pause') : (f.index_text_1_4 ?? 'Play')}</span>
                 </button>
                 <button
                   type="button"
                   onClick={showPrevious}
-                  aria-label="Previous quote"
+                  aria-label={f.index_button_aria_label_1 ?? 'Previous quote'}
                   className="quotes-carousel-control">
                   <span aria-hidden="true">←</span>
-                  <span>Previous</span>
+                  <span>{f.index_text_4_3 ?? 'Previous'}</span>
                 </button>
                 <button
                   type="button"
                   onClick={showNext}
-                  aria-label="Next quote"
+                  aria-label={f.index_button_aria_label_2 ?? 'Next quote'}
                   className="quotes-carousel-control">
-                  <span>Next</span>
+                  <span>{f.index_text_5_2 ?? 'Next'}</span>
                   <span aria-hidden="true">→</span>
                 </button>
               </div>

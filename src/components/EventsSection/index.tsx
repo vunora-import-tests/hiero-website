@@ -8,6 +8,7 @@ import RichText from "@/components/RichText";
 import { formatPostDateShort } from "@/lib/dates";
 import type { CommunityEvent } from "@/lib/events";
 import PhotoViewer, { photoAlt } from "./PhotoViewer";
+import { fetchPageClient, useFields, readVunoraVisitorId } from "../../lib/vunora";
 
 interface EventsData {
   eyebrow: string;
@@ -46,6 +47,8 @@ interface OpenGallery {
  * its own back: a web drawn behind photographs reads as dirt on them.
  */
 export default function EventsSection({ data, events }: EventsSectionProps) {
+  const { data: cmsPage } = fetchPageClient("home", { visitorId: readVunoraVisitorId() });
+  const f = useFields(cmsPage);
   const [gallery, setGallery] = useState<OpenGallery | null>(null);
   const [featured, ...rest] = events;
 
@@ -103,7 +106,7 @@ export default function EventsSection({ data, events }: EventsSectionProps) {
                     onClick={() => open(featured, 0)}
                     aria-haspopup="dialog"
                     className="events-photos-button">
-                    View all {featured.photos.length} photos
+                    {f.index_button_label_2 ?? 'View all'} {featured.photos.length} {f.index_button_label_1 ?? 'photos'}
                   </button>
                 ) : null}
               </div>
@@ -113,8 +116,8 @@ export default function EventsSection({ data, events }: EventsSectionProps) {
           {more.length > 0 ? (
             <>
               <div className="events-board-heading" aria-hidden="true">
-                <span>More events</span>
-                <span>Recaps on the blog</span>
+                <span>{f.index_text_1 ?? 'More events'}</span>
+                <span>{f.index_text_2 ?? 'Recaps on the blog'}</span>
               </div>
 
               <ul role="list" className="events-grid">
@@ -163,10 +166,12 @@ function readLabel(event: CommunityEvent): string {
 
 /* Spans rather than a paragraph: the cards put this inside a link. */
 function EventMeta({ event }: { event: CommunityEvent }) {
+  const { data: cmsPage } = fetchPageClient("home", { visitorId: readVunoraVisitorId() });
+  const f = useFields(cmsPage);
   return (
     <span className="events-meta">
       {event.upcoming ? (
-        <span className="events-meta-tag">Upcoming</span>
+        <span className="events-meta-tag">{f.index_text_3 ?? 'Upcoming'}</span>
       ) : null}
       <time dateTime={event.date}>{formatPostDateShort(event.date)}</time>
       {event.location ? (

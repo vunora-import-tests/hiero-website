@@ -11,6 +11,7 @@ import {
   socialLinks,
   withNewTabHint,
 } from "@/data/navigation";
+import { fetchSharedBlock, useSharedFields } from "../../lib/vunora";
 
 /**
  * Presentation lives in `app/globals.css` under "Site menu" — the responsive
@@ -165,6 +166,8 @@ function NavLabel({ name, current }: { name: string; current: boolean }) {
 }
 
 export default function Menu() {
+  const sb = fetchSharedBlock("178baab2c53bc61e");
+  const f = useSharedFields(sb.data);
   const pathname = usePathname();
   const [isOpen, setIsOpen] = useState(false);
   const [isDesktop, setIsDesktop] = useState(false);
@@ -221,7 +224,7 @@ export default function Menu() {
         aria-label="Open menu"
         aria-expanded={isOpen}>
         <Image
-          src="/images/Hiero-Icon-Nav-Menu.svg"
+          src={f.field_picture_in_menu_4 ?? '/images/Hiero-Icon-Nav-Menu.svg'}
           alt="Open menu"
           width={20}
           height={20}
@@ -235,8 +238,8 @@ export default function Menu() {
         aria-hidden={isDesktop ? false : !isOpen}>
         <div className="menu-brand">
           <Image
-            src="/images/Hiero-Icon-wLogo-white-text.svg"
-            alt="Hiero logo"
+            src={f.field_picture_in_menu_5 ?? '/images/Hiero-Icon-wLogo-white-text.svg'}
+            alt={f.image_alt_2 ?? 'Hiero logo'}
             width={128}
             height={40}
             className="h-10 w-32"
@@ -251,7 +254,7 @@ export default function Menu() {
           }}
           aria-label="Close menu">
           <Image
-            src="/images/Hiero-Icon-ModalClose.svg"
+            src={f.field_picture_in_menu_6 ?? '/images/Hiero-Icon-ModalClose.svg'}
             alt="Close menu"
             width={20}
             height={20}

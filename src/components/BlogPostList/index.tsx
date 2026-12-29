@@ -4,6 +4,7 @@ import { useRef, useState } from "react";
 import BlogPostCard from "@/components/BlogPostCard";
 import GossipField from "@/components/GossipField";
 import type { PostMeta } from "@/lib/posts";
+import { fetchPageClient, useFields, readVunoraVisitorId } from "../../lib/vunora";
 
 /**
  * Nine — three full rows of the grid at the widest breakpoint, and no orphan
@@ -20,6 +21,8 @@ interface BlogPostListProps {
 }
 
 export default function BlogPostList({ posts, listTitle }: BlogPostListProps) {
+  const { data: cmsPage } = fetchPageClient("blog", { visitorId: readVunoraVisitorId() });
+  const f = useFields(cmsPage);
   const [page, setPage] = useState(1);
   const topRef = useRef<HTMLDivElement>(null);
 
@@ -63,10 +66,10 @@ export default function BlogPostList({ posts, listTitle }: BlogPostListProps) {
             {listTitle}
           </h2>
           <p className="blog-archive-tally">
-            <span>{posts.length} posts</span>
+            <span>{posts.length} {f.index_text_2_2 ?? 'posts'}</span>
             {totalPages > 1 && (
               <span>
-                Page {page} of {totalPages}
+                {f.index_text_3 ?? 'Page'} {page} {f.index_text_1_3 ?? 'of'} {totalPages}
               </span>
             )}
           </p>
@@ -81,16 +84,16 @@ export default function BlogPostList({ posts, listTitle }: BlogPostListProps) {
         </ul>
 
         {totalPages > 1 && (
-          <nav className="blog-pagination" aria-label="Archive pages">
+          <nav className="blog-pagination" aria-label={f.index_nav_aria_label_1 ?? 'Archive pages'}>
             <ul role="list" className="blog-pagination-list">
               <PagerStep
-                label="First"
+                label={f.index_pagerstep_label_1 ?? 'First'}
                 glyph="«"
                 disabled={page === 1}
                 onSelect={() => goTo(1)}
               />
               <PagerStep
-                label="Previous"
+                label={f.index_pagerstep_label_2 ?? 'Previous'}
                 glyph="←"
                 disabled={page === 1}
                 onSelect={() => goTo(page - 1)}
@@ -111,13 +114,13 @@ export default function BlogPostList({ posts, listTitle }: BlogPostListProps) {
               ))}
 
               <PagerStep
-                label="Next"
+                label={f.index_pagerstep_label_3 ?? 'Next'}
                 glyph="→"
                 disabled={page === totalPages}
                 onSelect={() => goTo(page + 1)}
               />
               <PagerStep
-                label="Last"
+                label={f.index_pagerstep_label_4 ?? 'Last'}
                 glyph="»"
                 disabled={page === totalPages}
                 onSelect={() => goTo(totalPages)}

@@ -1,4 +1,5 @@
 import GossipField from "@/components/GossipField";
+import { fetchPage, readFields } from "../../lib/vunora";
 
 interface DifficultyLink {
   label: string;
@@ -18,7 +19,9 @@ interface IssueJumpSectionProps {
   data: IssueJumpData;
 }
 
-export default function IssueJumpSection({ data }: IssueJumpSectionProps) {
+export default async function IssueJumpSection({ data }: IssueJumpSectionProps) {
+  const { data: cmsPage } = await fetchPage("home");
+  const f = readFields(cmsPage);
   return (
     <section
       id="contribute"
@@ -40,7 +43,7 @@ export default function IssueJumpSection({ data }: IssueJumpSectionProps) {
 
             <ul
               role="list"
-              aria-label="Filters applied to every issue search"
+              aria-label={f.index_ul_aria_label_1 ?? 'Filters applied to every issue search'}
               className="issue-jump-filters">
               {data.filters.map(filter => (
                 <li key={filter} className="issue-jump-filter">
@@ -52,8 +55,8 @@ export default function IssueJumpSection({ data }: IssueJumpSectionProps) {
         </header>
 
         <div className="issue-jump-list-heading" aria-hidden="true">
-          <span>Choose a starting point</span>
-          <span>GitHub issue search</span>
+          <span>{f.index_text_1_2 ?? 'Choose a starting point'}</span>
+          <span>{f.index_text_2_2 ?? 'GitHub issue search'}</span>
         </div>
 
         <ol className="issue-jump-list">
@@ -75,14 +78,14 @@ export default function IssueJumpSection({ data }: IssueJumpSectionProps) {
                   <p className="issue-jump-description">{item.description}</p>
 
                   <span className="issue-jump-action">
-                    <span className="issue-jump-action-label">View issues</span>
+                    <span className="issue-jump-action-label">{f.index_text_3_2 ?? 'View issues'}</span>
                     <span
                       className="issue-jump-action-glyph"
                       aria-hidden="true">
                       ↗
                     </span>
                     {isExternal ? (
-                      <span className="sr-only"> (opens in a new tab)</span>
+                      <span className="sr-only"> {f.index_text_4 ?? '(opens in a new tab)'}</span>
                     ) : null}
                   </span>
                 </a>
