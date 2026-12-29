@@ -269,7 +269,7 @@ export const quotesData = {
  */
 export const heroData = {
   eyebrow: "A Linux Foundation Decentralized Trust project",
-  heading: "Hiero",
+  heading: "Hiero QA29 source A",
   lede: "Open-source, vendor-neutral distributed ledger technology, developed in the open and used to build networks including the Hedera public network.",
   actions: [
     { name: "Start contributing", href: "/#contribute" },
