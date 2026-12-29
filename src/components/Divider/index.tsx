@@ -5,7 +5,7 @@ export default function Divider() {
     <div className="bg-sand">
       <div className="container flex flex-row items-center gap-10 py-[var(--space-band-tight)]">
         <Image
-          src={"/images/Hiero-Icon-Github.svg"}
+          src={"/images/Hiero-Icon.svg"}
           alt=""
           width={68}
           height={67}
