@@ -272,7 +272,7 @@ export const heroData = {
   heading: "Hiero",
   lede: "Open-source, vendor-neutral distributed ledger technology, developed in the open and used to build networks including the Hedera public network.",
   actions: [
-    { name: "Start contributing QA29 Clash", href: "/#contribute" },
+    { name: "Start contributing QA29 CMS", href: "/#contribute" },
     { name: "Browse the code", href: `${githubOrganizationUrl}/` },
   ],
   facts: [
